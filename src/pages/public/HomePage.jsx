@@ -91,13 +91,13 @@ const HomePage = () => {
     <div className="pb-28 mb-16">
       <BrandHeader />
 
-      {/* Hero — logo painel estourada, sem fundo azul */}
-      <section className="relative w-full min-h-[88svh] flex flex-col bg-[#F4F2ED] overflow-hidden">
-        <div className="flex-1 flex items-center justify-center w-full min-h-0 px-0">
+      {/* Hero — logo painel; altura menor no PC para não ficar tela vazia */}
+      <section className="relative w-full min-h-[55svh] md:min-h-[45vh] flex flex-col bg-[#F4F2ED] overflow-hidden">
+        <div className="flex-1 flex items-center justify-center w-full min-h-0 px-4 py-6">
           <img
             src={IMAGENS.logoPainelHero}
             alt="Instituto Encantados — Medalha institucional"
-            className="w-full h-[min(78svh,820px)] object-contain object-center scale-110"
+            className="w-full max-w-lg md:max-w-xl h-auto max-h-[min(50svh,480px)] md:max-h-[min(40vh,420px)] object-contain object-center"
           />
         </div>
         <div className="relative z-10 px-6 pb-8 pt-2 text-center shrink-0 -mt-4">

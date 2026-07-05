@@ -22,15 +22,15 @@ export const UNSPLASH = {
 
 export const IMAGENS = {
   /** Medalha circular — EXCLUSIVO hero Home */
-  logoPainelHero: '/images/logo-painel-hero.png',
+  logoPainelHero: '/images/logo-painel.png',
   /** Logo horizontal com nome — header, footer, favicon */
-  logoEncantadosBrand: '/images/logo-encantados-brand.png',
+  logoEncantadosBrand: '/images/logo-encantados.png',
   /** Ícone árvore — BottomNav Home */
-  logoEncantadosIcon: '/images/logo-encantados-icon.png',
+  logoEncantadosIcon: '/images/logo-encantados.png',
 
   // Aliases legados (não usar medalha fora do hero)
-  logo: '/images/logo-encantados-brand.png',
-  painel: '/images/logo-painel-hero.png',
+  logo: '/images/logo-encantados.png',
+  painel: '/images/logo-painel.png',
   preview: '/images/app-preview.png',
 
   comunidade: {
