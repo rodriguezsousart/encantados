@@ -1,0 +1,13 @@
+{
+  "name": "Encantados",
+  "short_name": "Encantados",
+  "description": "Plataforma de voluntariado da comunidade Encantados",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1a237e",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

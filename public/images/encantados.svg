@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <rect width="200" height="200" rx="40" fill="#2D6A4F"/>
+  <circle cx="100" cy="85" r="35" fill="#FAFAF5" opacity="0.95"/>
+  <path d="M70 130 Q100 160 130 130" stroke="#FAFAF5" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <text x="100" y="185" text-anchor="middle" fill="#FAFAF5" font-family="Segoe UI, sans-serif" font-size="14" font-weight="bold">ENCANTADOS</text>
+</svg>

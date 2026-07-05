@@ -1,0 +1,82 @@
+// Calendário de benefícios — SEM Seguro Defeso (comunidade sem pescadores)
+// A proprietária atualiza as datas pelo painel admin (/admin/beneficios)
+
+export const BENEFICIOS_PADRAO = [
+  {
+    id: 'bolsa_familia',
+    nome: 'Bolsa Família',
+    categoria: 'bolsa_familia',
+    valorEstimado: 'Consulte o valor do seu benefício',
+    proximaData: '2026-07-18',
+    descricao: 'Pagamento conforme calendário oficial do governo, por final do NIS.',
+    finalNis: 'Consulte pelo último dígito do seu NIS',
+    calendarioNis: [
+      { finais: [1, 2], proximaData: '2026-07-18' },
+      { finais: [3, 4], proximaData: '2026-07-21' },
+      { finais: [5, 6], proximaData: '2026-07-24' },
+      { finais: [7, 8], proximaData: '2026-07-27' },
+      { finais: [9, 0], proximaData: '2026-07-30' },
+    ],
+    icone: 'wallet',
+    ativo: true,
+  },
+  {
+    id: 'bpc_loas',
+    nome: 'BPC / LOAS',
+    categoria: 'bpc',
+    valorEstimado: 'R$ 1.518,00 (valor de referência)',
+    proximaData: '2026-07-25',
+    descricao: 'Benefício de Prestação Continuada para idosos e pessoas com deficiência.',
+    icone: 'heart-handshake',
+    ativo: true,
+  },
+  {
+    id: 'auxilio_gas',
+    nome: 'Auxílio Gás',
+    categoria: 'gas',
+    valorEstimado: 'R$ 102,00 (referência)',
+    proximaData: '2026-08-05',
+    descricao: 'Benefício bimestral para famílias cadastradas no CadÚnico.',
+    icone: 'flame',
+    ativo: true,
+  },
+  {
+    id: 'vale_gas_ce',
+    nome: 'Vale Gás (Ceará)',
+    categoria: 'gas',
+    valorEstimado: 'Consulte no CRAS',
+    proximaData: '2026-08-10',
+    descricao: 'Programa estadual — verifique elegibilidade no CRAS da sua região.',
+    icone: 'flame',
+    ativo: true,
+  },
+  {
+    id: 'tarifa_social',
+    nome: 'Tarifa Social de Energia',
+    categoria: 'energia',
+    valorEstimado: 'Desconto na conta de luz',
+    proximaData: '2026-07-31',
+    descricao: 'Desconto automático na fatura da Enel para famílias elegíveis.',
+    icone: 'zap',
+    ativo: true,
+  },
+  {
+    id: 'carteira_idoso',
+    nome: 'Carteira do Idoso',
+    categoria: 'idoso',
+    valorEstimado: 'Passagens gratuitas',
+    proximaData: '2026-12-31',
+    descricao: 'Benefício para idosos de baixa renda — renovação anual.',
+    icone: 'id-card',
+    ativo: true,
+  },
+];
+
+export const CATEGORIAS_BENEFICIO = [
+  { id: 'todos', label: 'Todos' },
+  { id: 'bolsa_familia', label: 'Bolsa Família' },
+  { id: 'bpc', label: 'BPC / LOAS' },
+  { id: 'gas', label: 'Gás' },
+  { id: 'energia', label: 'Energia' },
+  { id: 'idoso', label: 'Idoso' },
+];

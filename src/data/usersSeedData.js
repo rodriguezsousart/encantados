@@ -1,0 +1,92 @@
+import { hashSenha, SENHA_PADRAO_HASH } from '../utils/password.js';
+
+const HABILIDADES = [
+  'Educação', 'Saúde', 'Tecnologia', 'Esportes', 'Artes', 'Culinária', 'Obras',
+  'Limpeza', 'Música', 'Psicologia', 'Marketing', 'Direito', 'Transporte',
+  'Redes Sociais', 'Nutrição', 'Design Gráfico', 'Primeiros Socorros', 'Elétrica', 'Hidráulica', 'Recreação',
+];
+
+export const USUARIOS_SEED = [
+  { id: 'u-vol-01', tipo: 'voluntario', status: 'ativo', nome: 'Maria Silva', email: 'maria.silva@email.com', telefone: '(85) 98765-4321', idade: 28, senhaHash: SENHA_PADRAO_HASH, avatar: 'https://i.pravatar.cc/150?img=1', habilidades: ['Educação', 'Artes'], disponibilidade: ['Sábado'], turno: 'Manhã', sobre: 'Professora aposentada dedicada ao reforço escolar.', cadastradoEm: '2026-04-10T10:00:00.000Z' },
+  { id: 'u-vol-02', tipo: 'voluntario', status: 'ativo', nome: 'João Oliveira', email: 'joao.oliveira@email.com', telefone: '(85) 99123-4567', idade: 22, senhaHash: SENHA_PADRAO_HASH, avatar: 'https://i.pravatar.cc/150?img=2', habilidades: ['Tecnologia', 'Redes Sociais'], disponibilidade: ['Sábado', 'Domingo'], turno: 'Tarde', sobre: 'Estudante de TI que ajuda com informática.', cadastradoEm: '2026-05-15T10:00:00.000Z' },
+  { id: 'u-vol-03', tipo: 'voluntario', status: 'ativo', nome: 'Ana Costa', email: 'ana.costa@email.com', telefone: '(85) 99345-6789', idade: 35, senhaHash: SENHA_PADRAO_HASH, avatar: 'https://i.pravatar.cc/150?img=3', habilidades: ['Psicologia'], disponibilidade: ['Quarta', 'Quinta'], turno: 'Manhã', sobre: 'Psicóloga voluntária em escuta acolhedora.', cadastradoEm: '2026-03-20T10:00:00.000Z' },
+  { id: 'u-vol-04', tipo: 'voluntario', status: 'ativo', nome: 'Pedro Santos', email: 'pedro.santos@email.com', telefone: '(85) 99456-7890', idade: 19, senhaHash: SENHA_PADRAO_HASH, avatar: 'https://i.pravatar.cc/150?img=4', habilidades: ['Esportes', 'Recreação'], disponibilidade: ['Terça', 'Quinta'], turno: 'Tarde', sobre: 'Monitor esportivo para crianças e adolescentes.', cadastradoEm: '2026-06-01T10:00:00.000Z' },
+  { id: 'u-vol-05', tipo: 'voluntario', status: 'ativo', nome: 'Carla Mendes', email: 'carla.mendes@email.com', telefone: '(85) 99567-8901', idade: 42, senhaHash: SENHA_PADRAO_HASH, avatar: 'https://i.pravatar.cc/150?img=5', habilidades: ['Culinária', 'Nutrição'], disponibilidade: ['Segunda', 'Quarta'], turno: 'Manhã', sobre: 'Nutricionista que oferece oficinas de alimentação.', cadastradoEm: '2026-05-05T10:00:00.000Z' },
+  { id: 'u-vol-06', tipo: 'voluntario', status: 'ativo', nome: 'Lucas Almeida', email: 'lucas.almeida@email.com', telefone: '(85) 99678-9012', idade: 30, senhaHash: SENHA_PADRAO_HASH, avatar: 'https://i.pravatar.cc/150?img=6', habilidades: ['Design Gráfico', 'Marketing'], disponibilidade: ['Terça', 'Quinta'], turno: 'Noite', sobre: 'Designer que ajuda com comunicação visual.', cadastradoEm: '2026-04-12T10:00:00.000Z' },
+  { id: 'u-vol-07', tipo: 'voluntario', status: 'ativo', nome: 'Fernanda Lima', email: 'fernanda.lima@email.com', telefone: '(85) 99789-0123', idade: 25, senhaHash: SENHA_PADRAO_HASH, avatar: 'https://i.pravatar.cc/150?img=7', habilidades: ['Saúde', 'Primeiros Socorros'], disponibilidade: ['Segunda'], turno: 'Manhã', sobre: 'Técnica de enfermagem em ações de saúde.', cadastradoEm: '2026-06-18T10:00:00.000Z' },
+  { id: 'u-vol-08', tipo: 'voluntario', status: 'ativo', nome: 'Rafael Souza', email: 'rafael.souza@email.com', telefone: '(85) 99890-1234', idade: 33, senhaHash: SENHA_PADRAO_HASH, avatar: 'https://i.pravatar.cc/150?img=8', habilidades: ['Obras', 'Elétrica', 'Hidráulica'], disponibilidade: ['Sábado'], turno: 'Manhã', sobre: 'Pedreiro voluntário em mutirões e reformas.', cadastradoEm: '2026-03-22T10:00:00.000Z' },
+  { id: 'u-doa-01', tipo: 'doador', status: 'ativo', nome: 'Construtora Forte', email: 'construtora@email.com', telefone: '(85) 99901-2345', senhaHash: SENHA_PADRAO_HASH, avatar: 'https://i.pravatar.cc/150?img=9', pessoaJuridica: true, doacaoTipo: 'recorrente', doacaoValor: 500, sobre: 'Parceira com doação mensal de R$ 500.', cadastradoEm: '2026-01-01T10:00:00.000Z' },
+  { id: 'u-doa-02', tipo: 'doador', status: 'ativo', nome: 'Carlos Eduardo', email: 'carlos.eduardo@email.com', telefone: '(85) 99912-3456', idade: 45, senhaHash: SENHA_PADRAO_HASH, avatar: 'https://i.pravatar.cc/150?img=10', doacaoTipo: 'pontual', doacaoValor: 2000, sobre: 'Doador pontual para campanhas de alimentos.', cadastradoEm: '2026-02-10T10:00:00.000Z' },
+  { id: 'u-doa-03', tipo: 'doador', status: 'ativo', nome: 'Patricia Rocha', email: 'patricia.rocha@email.com', telefone: '(85) 99923-4567', idade: 38, senhaHash: SENHA_PADRAO_HASH, avatar: 'https://i.pravatar.cc/150?img=11', doacaoTipo: 'cestas', doacaoValor: 0, sobre: 'Doa cestas básicas mensais para famílias.', cadastradoEm: '2026-04-15T10:00:00.000Z' },
+  { id: 'u-doa-04', tipo: 'doador', status: 'ativo', nome: 'Instituto Bem Maior', email: 'instituto@email.com', telefone: '(85) 99934-5678', senhaHash: SENHA_PADRAO_HASH, avatar: 'https://i.pravatar.cc/150?img=12', pessoaJuridica: true, doacaoTipo: 'parceria', doacaoValor: 0, sobre: 'Parceria institucional com projetos conjuntos.', cadastradoEm: '2026-01-05T10:00:00.000Z' },
+  { id: 'u-ben-01', tipo: 'beneficiario', status: 'ativo', nome: 'Família Nascimento', email: 'familia.nascimento@email.com', telefone: '(85) 98811-2233', senhaHash: SENHA_PADRAO_HASH, avatar: 'https://i.pravatar.cc/150?img=13', responsavel: 'Dona Lúcia', membrosFamilia: 5, endereco: 'Rua das Flores, 123 - Conjunto Ceará', sobre: 'Família de 5 pessoas buscando apoio comunitário.', cadastradoEm: '2026-03-08T10:00:00.000Z' },
+  { id: 'u-ben-02', tipo: 'beneficiario', status: 'ativo', nome: 'Família Oliveira', email: 'familia.oliveira@email.com', telefone: '(85) 98822-3344', senhaHash: SENHA_PADRAO_HASH, avatar: 'https://i.pravatar.cc/150?img=14', responsavel: 'Seu Antônio', membrosFamilia: 3, endereco: 'Rua do Sol, 456 - Conjunto Ceará', sobre: 'Família buscando recursos de saúde e alimentação.', cadastradoEm: '2026-05-20T10:00:00.000Z' },
+  { id: 'u-ben-03', tipo: 'beneficiario', status: 'ativo', nome: 'Dona Francisca', email: 'francisca@email.com', telefone: '(85) 98833-4455', idade: 67, senhaHash: SENHA_PADRAO_HASH, avatar: 'https://i.pravatar.cc/150?img=15', responsavel: 'Dona Francisca', membrosFamilia: 1, endereco: 'Rua das Acácias, 789 - Conjunto Ceará', sobre: 'Idosa morando sozinha, precisa de acompanhamento.', cadastradoEm: '2026-02-01T10:00:00.000Z' },
+  { id: 'u-pen-01', tipo: 'voluntario', status: 'pendente', nome: 'Bruno Teste', email: 'bruno.teste@email.com', telefone: '(85) 98888-7777', idade: 27, senhaHash: SENHA_PADRAO_HASH, avatar: 'https://i.pravatar.cc/150?img=16', habilidades: ['Música'], disponibilidade: ['Sábado'], turno: 'Tarde', sobre: 'Músico que quer oferecer oficinas para crianças.', cadastradoEm: new Date().toISOString() },
+];
+
+export const CAMPANHAS_SEED = [
+  {
+    id: 'camp-01',
+    titulo: 'Mutirão de Limpeza - Conjunto Ceará',
+    data: '2026-07-18',
+    horario: '8h–12h',
+    local: 'Praça da Juventude',
+    vagas: 20,
+    inscritos: ['u-vol-01', 'u-vol-04', 'u-vol-08'],
+    status: 'ativa',
+    tipo: 'voluntario',
+    descricao: 'Ação coletiva de limpeza e organização do bairro.',
+  },
+  {
+    id: 'camp-02',
+    titulo: 'Reforço Escolar Para Crianças',
+    data: '2026-07-12',
+    horario: 'Todo sábado, 9h–11h',
+    local: 'Sede Encantados',
+    vagas: 5,
+    inscritos: ['u-vol-01', 'u-vol-03'],
+    status: 'ativa',
+    tipo: 'voluntario',
+    descricao: 'Aulas de reforço para crianças do bairro.',
+  },
+  {
+    id: 'camp-03',
+    titulo: 'Arrecadação de Alimentos - Julho',
+    data: '2026-07-31',
+    horario: 'Durante julho',
+    local: 'Online / Sede',
+    meta: 3000,
+    arrecadado: 1200,
+    doacoes: [{ userId: 'u-doa-01', valor: 500 }, { userId: 'u-doa-02', valor: 700 }],
+    status: 'ativa',
+    tipo: 'doador',
+    descricao: 'Campanha para arrecadar alimentos e recursos.',
+  },
+  {
+    id: 'camp-04',
+    titulo: 'Oficina de Artesanato',
+    data: '2026-07-25',
+    horario: '14h–17h',
+    local: 'Centro Comunitário',
+    vagas: 3,
+    inscritos: ['u-vol-05'],
+    status: 'ativa',
+    tipo: 'voluntario',
+    descricao: 'Oficina de artesanato para geração de renda.',
+  },
+  {
+    id: 'camp-05',
+    titulo: 'Reforma da Quadra Comunitária',
+    data: '2026-08-15',
+    horario: 'A definir',
+    local: 'Quadra do bairro',
+    vagas: 30,
+    inscritos: [],
+    status: 'em_breve',
+    tipo: 'voluntario',
+    descricao: 'Reforma da quadra — precisa voluntários e doações.',
+  },
+];
+
+export { HABILIDADES };

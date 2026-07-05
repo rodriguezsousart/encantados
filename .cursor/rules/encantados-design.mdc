@@ -1,0 +1,26 @@
+---
+description: Design e UX do Instituto Encantados
+globs: src/**/*.{jsx,css}
+alwaysApply: false
+---
+
+# Design Instituto Encantados
+
+## Paleta (não alterar)
+- Primária: `#2D6A4F` · Escura: `#1B4332` · Secundária: `#1B4965`
+- Fundo: `#FAFAF5` · Texto: `#1A1A1A` · Acento pontual: `#CA6702`
+- **Sem vermelho dominante**
+
+## Acessibilidade
+- Fonte mínima 16px · Botões ≥48px · Touch 48×48dp
+- Textos em cards: classe `texto-quebra`
+- Nome do app: classe `nome-instituto` (clamp + break-word)
+- Texto sobre verde: classe `texto-sobre-verde` (#fff opacidade 1)
+
+## Imagens
+- Reais em `/public/images/` — mapa em `src/data/siteImages.js`
+- Se arquivo não existe: `AppImage` + `ImagePlaceholder` (nunca banco genérico)
+- Logo: `/images/logo.png`
+
+## Deploy
+- Netlify: `netlify.toml`, publish `dist`, `_redirects` em `public/`

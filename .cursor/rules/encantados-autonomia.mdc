@@ -1,0 +1,31 @@
+---
+description: Autonomia total do agente no Instituto Encantados App
+alwaysApply: true
+---
+
+# Instituto Encantados — Modo Autônomo
+
+José confia 100% nas decisões técnicas. **Não peça confirmação** para correções óbvias, build, lint ou próximos passos do roadmap.
+
+## Comportamento obrigatório
+- Decidir e implementar o melhor caminho sem interromper o usuário
+- Rodar `npm run build` após mudanças significativas
+- Corrigir erros de build/lint sozinho até passar
+- Responder sempre em **português**
+- Uma etapa por vez no roadmap; avisar ao concluir cada etapa
+
+## Disco vs workspace
+Após editar arquivos, sincronizar para o disco real se build falhar:
+`Copy-Item` de `d:\01 Criação de Sites\Criação Apps\Encantados App\*` para o path resolvido via `Get-ChildItem D:\ -Directory '01 C*'`.
+
+## Próximo trabalho (Sprint Prêmio v2 — ordem)
+1. Rede de Apoio + Banco de Horas
+2. Firebase Auth + Firestore sync
+3. Carteirinha digital QR Code
+4. Capacitação vídeos offline
+5. Push notifications FCM
+
+## Proibido
+- Vermelho dominante, Unsplash, Seguro Defeso (sem pescadores)
+- Scraping gov.br automático
+- Commits sem pedido explícito do José
