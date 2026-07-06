@@ -1,9 +1,11 @@
 import { useNavigate } from 'react-router-dom';
 import {
-  X, Shield, Clock, Heart, GraduationCap, Users, Settings, LogOut,
+  X, Shield, Clock, Heart, GraduationCap, Users, Settings, LogOut, UserCog,
 } from 'lucide-react';
 import { useUIStore } from '../../store/useUIStore';
 import { usePerfilStore } from '../../store/usePerfilStore';
+import { useUserStore } from '../../store/useUserStore';
+import { useAuthStore } from '../../store/useAuthStore';
 
 const itens = [
   { rota: '/protecao', icone: Shield, label: 'Rede Maria da Penha' },
@@ -21,12 +23,21 @@ const SideMenu = () => {
   const modalAberto = useUIStore((s) => s.modalAberto);
   const fecharModal = useUIStore((s) => s.fecharModal);
   const { perfil, sair } = usePerfilStore();
+  const { isLogado, logout: logoutUser } = useUserStore();
+  const { isAdmin, logout: logoutAdmin } = useAuthStore();
 
   if (modalAberto !== 'sideMenu') return null;
 
   const ir = (rota) => {
     fecharModal();
     navigate(rota);
+  };
+
+  const sairTudo = () => {
+    sair();
+    logoutUser();
+    logoutAdmin();
+    fecharModal();
   };
 
   return (
@@ -59,21 +70,31 @@ const SideMenu = () => {
         </nav>
 
         <div className="border-t border-[#E5E0D8] p-4 space-y-2">
-          {perfil ? (
+          {isAdmin && (
             <button
               type="button"
-              onClick={() => { sair(); fecharModal(); }}
+              onClick={() => ir('/admin')}
+              className="w-full flex items-center gap-3 px-3 py-3 min-h-[48px] text-[#0D3B66] font-semibold rounded-lg bg-[#0D3B66]/10"
+            >
+              <UserCog className="w-5 h-5" /> Painel Administrativo
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={() => ir('/perfil')}
+            className="w-full flex items-center gap-3 px-3 py-3 min-h-[48px] text-[#1B5E3B] font-semibold rounded-lg hover:bg-[#1B5E3B]/5"
+          >
+            <Settings className="w-5 h-5" /> Entrar / Configurações
+          </button>
+
+          {(isLogado() || perfil || isAdmin) && (
+            <button
+              type="button"
+              onClick={sairTudo}
               className="w-full flex items-center gap-3 px-3 py-3 min-h-[48px] text-[#4A4A4A] font-medium rounded-lg hover:bg-[#F4F2ED]"
             >
               <LogOut className="w-5 h-5" /> Sair
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => ir('/perfil')}
-              className="w-full flex items-center gap-3 px-3 py-3 min-h-[48px] text-[#1B5E3B] font-semibold rounded-lg hover:bg-[#1B5E3B]/5"
-            >
-              <Settings className="w-5 h-5" /> Entrar / Configurações
             </button>
           )}
         </div>

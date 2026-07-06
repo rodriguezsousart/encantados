@@ -21,7 +21,6 @@ import BancoHorasPage from './pages/public/BancoHorasPage';
 import SaudePage from './pages/public/SaudePage';
 import CursosPage from './pages/public/CursosPage';
 import ComunidadePage from './pages/public/ComunidadePage';
-import AdminLoginPage from './pages/admin/AdminLoginPage';
 import AdminLayout from './pages/admin/AdminLayout';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminBeneficios from './pages/admin/AdminBeneficios';
@@ -86,7 +85,7 @@ function App() {
         <SideMenu />
         <LoginRequiredModal />
         <Routes>
-          <Route path="/admin/login" element={<AdminLoginPage />} />
+          <Route path="/admin/login" element={<Navigate to="/perfil" replace />} />
           <Route path="/admin" element={<ProtectedAdmin><AdminLayout /></ProtectedAdmin>}>
             <Route index element={<AdminDashboard />} />
             <Route path="beneficios" element={<AdminBeneficios />} />

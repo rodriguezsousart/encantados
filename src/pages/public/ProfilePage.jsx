@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { User, LogIn, Shield, Coins, Gift, History, LayoutDashboard } from 'lucide-react';
+import { User, LogIn, Shield, Coins, Gift, History, LayoutDashboard, UserCog } from 'lucide-react';
 import { usePerfilStore } from '../../store/usePerfilStore';
 import { useUserStore } from '../../store/useUserStore';
+import { useAuthStore } from '../../store/useAuthStore';
 import { useMoedaStore } from '../../store/useMoedaStore';
 import BrandHeader from '../../components/layout/BrandHeader';
 import Card from '../../components/ui/Card';
@@ -15,15 +16,19 @@ const ProfilePage = () => {
   const navigate = useNavigate();
   const { perfil, carregar, salvarPerfil, sair } = usePerfilStore();
   const { usuario, carregar: carregarUser, isAtivo, isLogado, logout } = useUserStore();
+  const { loginAdmin, isAdmin, carregar: carregarAdmin, logout: logoutAdmin } = useAuthStore();
   const { carregar: carregarMoeda, saldo, recompensas, solicitarResgate, extrato } = useMoedaStore();
   const [nome, setNome] = useState('');
   const [telefone, setTelefone] = useState('');
+  const [adminEmail, setAdminEmail] = useState('');
+  const [adminSenha, setAdminSenha] = useState('');
 
   useEffect(() => {
     carregar();
     carregarMoeda();
     carregarUser();
-  }, [carregar, carregarMoeda, carregarUser]);
+    carregarAdmin();
+  }, [carregar, carregarMoeda, carregarUser, carregarAdmin]);
 
   useEffect(() => {
     if (perfil) {
@@ -42,6 +47,14 @@ const ProfilePage = () => {
     toast.success('Bem-vindo(a) à comunidade!');
   };
 
+  const entrarCoordenador = (e) => {
+    e.preventDefault();
+    const res = loginAdmin(adminEmail, adminSenha);
+    if (!res.ok) return toast.error('Email ou senha de coordenador incorretos.');
+    toast.success('Painel administrativo liberado!');
+    navigate('/admin');
+  };
+
   const perfilMoeda = perfil || (usuario ? { id: usuario.id, nome: usuario.nome, telefone: usuario.telefone } : null);
   const pontos = perfilMoeda ? saldo(perfilMoeda.id) : 0;
   const meuExtrato = perfilMoeda ? extrato.filter((e) => e.perfilId === perfilMoeda.id).slice(0, 5) : [];
@@ -57,10 +70,42 @@ const ProfilePage = () => {
     else toast.error(res.erro);
   };
 
+  const sairTudo = () => {
+    sair();
+    logout();
+    logoutAdmin();
+    toast.success('Você saiu da conta.');
+  };
+
+  const secaoCoordenador = (
+    <Card className="p-6 border-[#0D3B66]/20">
+      <div className="flex items-center gap-3 mb-4">
+        <Shield className="w-8 h-8 text-[#0D3B66] shrink-0" />
+        <div>
+          <h3 className="font-bold text-lg text-[#1a3a52]">Área do Coordenador</h3>
+          <p className="text-sm text-gray-600">Gestão de cadastros e campanhas</p>
+        </div>
+      </div>
+      {isAdmin ? (
+        <Button className="!w-full" onClick={() => navigate('/admin')}>
+          <UserCog className="w-5 h-5" /> Abrir Painel Administrativo
+        </Button>
+      ) : (
+        <form onSubmit={entrarCoordenador} className="space-y-4">
+          <Input label="Email institucional" type="email" value={adminEmail} onChange={(e) => setAdminEmail(e.target.value)} placeholder="admin@encantados.org" required />
+          <Input label="Senha" type="password" value={adminSenha} onChange={(e) => setAdminSenha(e.target.value)} required />
+          <Button type="submit" variant="secondary" className="!w-full">
+            <Shield className="w-5 h-5" /> Entrar como coordenador
+          </Button>
+        </form>
+      )}
+    </Card>
+  );
+
   if (!isLogado() && !perfil) {
     return (
       <div className="pb-28">
-        <BrandHeader titulo="Meu Perfil" />
+        <BrandHeader titulo="Entrar / Configurações" />
         <div className={`${PAGE_WRAP} py-10 space-y-4`}>
           <Card className="py-6">
             <div className="w-20 h-20 rounded-full bg-[#1B5E3B]/10 flex items-center justify-center mx-auto mb-4">
@@ -90,11 +135,7 @@ const ProfilePage = () => {
             </form>
           </Card>
 
-          <Card className="p-4">
-            <Button variant="ghost" size="sm" className="w-full" onClick={() => navigate('/admin/login')}>
-              <Shield className="w-4 h-4" /> Acesso administrativo
-            </Button>
-          </Card>
+          {secaoCoordenador}
         </div>
       </div>
     );
@@ -102,7 +143,7 @@ const ProfilePage = () => {
 
   return (
     <div className="pb-28">
-      <BrandHeader titulo="Meu Perfil" />
+      <BrandHeader titulo="Entrar / Configurações" />
       <div className={`${PAGE_WRAP} py-10 space-y-6`}>
         {isAtivo() && (
           <Button className="w-full" onClick={() => navigate('/meu-painel')}>
@@ -162,7 +203,9 @@ const ProfilePage = () => {
           </Card>
         )}
 
-        <Button variant="ghost" onClick={() => { sair(); logout(); toast.success('Você saiu da conta.'); }}>
+        {secaoCoordenador}
+
+        <Button variant="ghost" onClick={sairTudo}>
           Sair da conta
         </Button>
       </div>
