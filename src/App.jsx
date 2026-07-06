@@ -27,6 +27,7 @@ import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminBeneficios from './pages/admin/AdminBeneficios';
 import AdminMoeda from './pages/admin/AdminMoeda';
 import AdminComercio from './pages/admin/AdminComercio';
+import AdminUsuarios from './pages/admin/AdminUsuarios';
 import ListaMoradores from './pages/Moradores/ListaMoradores';
 import CadastroMorador from './pages/Moradores/CadastroMorador';
 import Agenda from './pages/Agenda/Agenda';
@@ -91,6 +92,7 @@ function App() {
             <Route path="beneficios" element={<AdminBeneficios />} />
             <Route path="moeda" element={<AdminMoeda />} />
             <Route path="comercio" element={<AdminComercio />} />
+            <Route path="usuarios" element={<AdminUsuarios />} />
             <Route path="moradores" element={<ListaMoradores />} />
             <Route path="moradores/novo" element={<CadastroMorador />} />
             <Route path="eventos" element={<Agenda />} />

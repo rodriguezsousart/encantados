@@ -37,4 +37,18 @@ export const useCampanhasStore = create((set, get) => ({
 
   porUsuario: (userId) =>
     get().campanhas.filter((c) => c.inscritos?.includes(userId) || c.doacoes?.some((d) => d.userId === userId)),
+
+  resumoAdmin: () => {
+    const campanhas = get().campanhas;
+    const ativas = campanhas.filter((c) => c.status === 'ativa');
+    const comMeta = campanhas.filter((c) => c.meta);
+    const arrecadado = comMeta.reduce((s, c) => s + (c.arrecadado || 0), 0);
+    const meta = comMeta.reduce((s, c) => s + (c.meta || 0), 0);
+    const inscricoes = campanhas.reduce((s, c) => s + (c.inscritos?.length || 0), 0);
+    const vagas = campanhas.reduce((s, c) => s + (c.vagas || 0), 0);
+    return { total: campanhas.length, ativas: ativas.length, arrecadado, meta, inscricoes, vagas, campanhas };
+  },
+
+  campanhasDoUsuario: (userId) =>
+    get().campanhas.filter((c) => c.inscritos?.includes(userId)).map((c) => c.titulo),
 }));

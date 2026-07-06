@@ -9,7 +9,7 @@ const ConfirmDialog = ({ aberto, titulo, mensagem, onConfirmar, onCancelar, conf
         <p className="text-gray-600 mb-6">{mensagem}</p>
         <div className="flex gap-3">
           <Button variant="ghost" onClick={onCancelar} className="flex-1">Cancelar</Button>
-          <Button variant={perigo ? 'primary' : 'success'} onClick={onConfirmar} className="flex-1">
+          <Button variant={perigo ? 'accent' : 'primary'} onClick={onConfirmar} className="flex-1">
             {confirmarTexto}
           </Button>
         </div>

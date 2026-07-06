@@ -96,4 +96,57 @@ export const useUserStore = create((set, get) => ({
     salvarUsuarios(lista);
     set({ usuarios: lista });
   },
+
+  aprovar: (id) => {
+    const patch = { status: 'ativo', aprovadoEm: new Date().toISOString() };
+    get().atualizarUsuario(id, patch);
+    return { ok: true };
+  },
+
+  bloquear: (id) => {
+    get().atualizarUsuario(id, { status: 'bloqueado' });
+    return { ok: true };
+  },
+
+  inativar: (id) => {
+    get().atualizarUsuario(id, { status: 'inativo' });
+    return { ok: true };
+  },
+
+  reativar: (id) => {
+    get().atualizarUsuario(id, { status: 'ativo' });
+    return { ok: true };
+  },
+
+  excluir: (id) => {
+    const usuarios = lerUsuarios().filter((u) => u.id !== id);
+    salvarUsuarios(usuarios);
+    const sessao = lerSessao();
+    if (sessao?.userId === id) localStorage.removeItem(CHAVES_STORAGE.USUARIO_SESSAO);
+    set({ usuarios, usuario: get().usuario?.id === id ? null : get().usuario });
+    return { ok: true };
+  },
+
+  buscarPorId: (id) => lerUsuarios().find((u) => u.id === id),
+
+  estatisticas: () => {
+    const lista = lerUsuarios();
+    const porStatus = (s) => lista.filter((u) => u.status === s).length;
+    const porTipo = (t) => lista.filter((u) => u.tipo === t).length;
+    const ultimos30 = lista.filter((u) => {
+      const d = new Date(u.cadastradoEm);
+      return Date.now() - d.getTime() < 30 * 24 * 60 * 60 * 1000;
+    }).length;
+    return {
+      total: lista.length,
+      pendentes: porStatus('pendente'),
+      ativos: porStatus('ativo'),
+      bloqueados: porStatus('bloqueado'),
+      inativos: porStatus('inativo'),
+      voluntarios: porTipo('voluntario'),
+      doadores: porTipo('doador'),
+      beneficiarios: porTipo('beneficiario'),
+      novos30dias: ultimos30,
+    };
+  },
 }));

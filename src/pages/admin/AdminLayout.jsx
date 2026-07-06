@@ -4,7 +4,8 @@ import { useAuthStore } from '../../store/useAuthStore';
 import { useMoradoresStore } from '../../store/useMoradoresStore';
 import { useEventosStore } from '../../store/useEventosStore';
 import { useCommunityStore } from '../../store/useCommunityStore';
-import { LogOut, LayoutDashboard, Wallet, Users, Calendar, Megaphone, Coins, Store } from 'lucide-react';
+import { LogOut, LayoutDashboard, Wallet, Users, Calendar, Megaphone, Coins, Store, UserCog } from 'lucide-react';
+import { useUserStore } from '../../store/useUserStore';
 import Button from '../../components/ui/Button';
 
 const AdminLayout = () => {
@@ -16,15 +17,19 @@ const AdminLayout = () => {
   const carregarMoradores = useMoradoresStore((s) => s.carregar);
   const carregarEventos = useEventosStore((s) => s.carregar);
   const carregarPosts = useCommunityStore((s) => s.carregar);
+  const usuarios = useUserStore((s) => s.usuarios);
+  const pendentes = usuarios.filter((u) => u.status === 'pendente').length;
 
   useEffect(() => {
     carregarMoradores();
     carregarEventos();
     carregarPosts();
+    useUserStore.getState().carregar();
   }, [carregarMoradores, carregarEventos, carregarPosts]);
 
   const menu = [
     { rota: '/admin', label: 'Painel', icone: LayoutDashboard },
+    { rota: '/admin/usuarios', label: pendentes > 0 ? `Cadastros (${pendentes})` : 'Cadastros', icone: UserCog },
     { rota: '/admin/beneficios', label: 'Benefícios', icone: Wallet },
     { rota: '/admin/moeda', label: 'Moeda', icone: Coins },
     { rota: '/admin/comercio', label: 'Feirinha', icone: Store },
@@ -66,7 +71,7 @@ const AdminLayout = () => {
         </div>
       </nav>
 
-      <main className="max-w-2xl mx-auto p-4 pb-12">
+      <main className="max-w-3xl mx-auto p-4 pb-12">
         <Outlet context={{ moradores, eventos, posts }} />
       </main>
     </div>
